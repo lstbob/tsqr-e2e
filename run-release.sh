@@ -32,17 +32,17 @@ for repo in $REPOS; do
   echo "$repo uses $ref"
 done
 
-export BSHIP_RUN_DIR="$WORK"
-export BSHIP_RUN_ID="release-${RELEASE//./-}"
+export BISHOP_RUN_DIR="$WORK"
+export BISHOP_RUN_ID="release-${RELEASE//./-}"
 export E2E_UI=1
-export BSHIP_DEPLOY_ENV="${BSHIP_DEPLOY_ENV:-$WORK/tsqr-deploy/.env}"
+export BISHOP_DEPLOY_ENV="${BISHOP_DEPLOY_ENV:-$WORK/tsqr-deploy/.env}"
 
-if [ "${CI:-}" = "true" ] && [ ! -f "$BSHIP_DEPLOY_ENV" ]; then
-  bash "$ROOT/ci-env.sh" "$WORK/tsqr-deploy/.env.example" "$BSHIP_DEPLOY_ENV" || exit 1
+if [ "${CI:-}" = "true" ] && [ ! -f "$BISHOP_DEPLOY_ENV" ]; then
+  bash "$ROOT/ci-env.sh" "$WORK/tsqr-deploy/.env.example" "$BISHOP_DEPLOY_ENV" || exit 1
 fi
 
 stack_down() {
-  BSHIP_COMPOSE_PROJECT="bship-e2e-$BSHIP_RUN_ID" bash "$WORK/tsqr-deploy/e2e/stack-down.sh"
+  BISHOP_COMPOSE_PROJECT="bishop-e2e-$BISHOP_RUN_ID" bash "$WORK/tsqr-deploy/e2e/stack-down.sh"
 }
 trap stack_down EXIT
 
@@ -54,7 +54,7 @@ if ! bash "$WORK/tsqr-deploy/e2e/stack-up.sh" | tee "$OUT"; then
 fi
 while read -r _ assignment; do
   export "${assignment?}"
-done < <(grep '^BSHIP_ENV ' "$OUT")
+done < <(grep '^BISHOP_ENV ' "$OUT")
 rm -f "$OUT"
 
 has_suite() {

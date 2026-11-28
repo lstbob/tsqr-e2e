@@ -4,3 +4,4 @@ TestResults/
 .playwright/
 *.user
 .env
+*.feature.cs

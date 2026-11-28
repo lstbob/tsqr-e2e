@@ -16,7 +16,7 @@ Run it only before a production deploy. Run it from a platform release branch `r
 ## Run it locally
 
 1. Make sure Docker, .NET 10 and Node 22 are installed.
-2. Make sure `tsqr-deploy/.env` exists in the work folder, or set `BSHIP_DEPLOY_ENV` to a `.env` file.
+2. Make sure `tsqr-deploy/.env` exists in the work folder, or set `BISHOP_DEPLOY_ENV` to a `.env` file.
 3. Run `./run-release.sh 2026.12.1`.
 
 The script clones each repo into `work/<RELEASE>/`. It uses the branch `release/<RELEASE>` when the branch exists. Otherwise it uses `main`. It starts the stack, runs each suite in `suites.json`, and stops the stack. It prints a table with the result and the time of each suite. It exits with a non-zero code when a suite fails.

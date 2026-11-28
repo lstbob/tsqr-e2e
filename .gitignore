@@ -1,7 +1,2 @@
-bin/
-obj/
-TestResults/
-.playwright/
-*.user
+work/
 .env
-*.feature.cs

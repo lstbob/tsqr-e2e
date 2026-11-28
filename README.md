@@ -1,37 +1,32 @@
 # tsqr-e2e
 
-End-to-end (e2e) tests for TownSquare (TSQR). The tests use .NET 10, Reqnroll (Gherkin) and Microsoft.Playwright. One suite covers the API (through the gateway) and the web app.
+`tsqr-e2e` is the release gate of TownSquare (TSQR). It holds no test cases. It starts the full stack and runs the own end-to-end (e2e) suite of every service.
 
-## Run the tests
+## When it runs
 
-1. Start the stack, or use a stack that already runs.
-2. Set the environment variables.
-3. Run `dotnet test TSQR.E2E.sln`.
+Run it only before a production deploy. Run it from a platform release branch `release/<YYYY.MM.MICRO>`, for example `release/2026.12.1`. The workflow `.github/workflows/release-e2e.yml` runs on each push to a `release/**` branch. You can also start it by hand with the input `release`.
 
-To start the stack, run the tests and stop the stack, run `scripts/run-local.sh`. Add `--filter "Category=api"` to run only some tests.
+## Where the tests live
 
-The first run downloads the Playwright chromium browser.
+- .NET services: each service repo has its own Reqnroll project in `tests/TSQR.<Name>.E2E/`. The template is in `tsqr-deploy/e2e/templates/dotnet/`.
+- `tsqr-ui`: Playwright tests in TypeScript, in the `tsqr-ui` repo.
+- `tsqr-deploy`: shell checks in `e2e/checks/`.
+- The stack scripts are in `tsqr-deploy/e2e/`.
 
-## Environment variables
+## Run it locally
 
-| Variable | Default | Use |
-|---|---|---|
-| `TSQR_BASE_URL` | none (required) | Gateway URL, for example `http://127.0.0.1:5000` |
-| `TSQR_UI_URL` | none (required for `@ui`) | Web app URL |
-| `TSQR_ADMIN_EMAIL` | `admin@townssquare.local` | Admin sign-in |
-| `TSQR_ADMIN_PASSWORD` | `ChangeMe!123` | Admin sign-in |
-| `TSQR_HEADED` | `false` | Set to `true` to show the browser |
+1. Make sure Docker, .NET 10 and Node 22 are installed.
+2. Make sure `tsqr-deploy/.env` exists in the work folder, or set `BSHIP_DEPLOY_ENV` to a `.env` file.
+3. Run `./run-release.sh 2026.12.1`.
 
-## Tags
+The script clones each repo into `work/<RELEASE>/`. It uses the branch `release/<RELEASE>` when the branch exists. Otherwise it uses `main`. It starts the stack, runs each suite in `suites.json`, and stops the stack. It prints a table with the result and the time of each suite. It exits with a non-zero code when a suite fails.
 
-- `@api`: the scenario calls the gateway. Run it with `--filter "Category=api"`.
-- `@ui`: the scenario uses the browser. Run it with `--filter "Category=ui"`.
-- `@REQ-n`: the requirement that the scenario covers.
+A repo without an e2e suite is skipped with the line `SKIP <repo>: no e2e suite yet`.
 
-When a `@ui` scenario fails, the suite saves a Playwright trace in `TestResults/traces/`.
+## Files
 
-## How bship uses this suite
-
-bship runs `scripts/stack-up.sh`. The script starts the Docker stack and prints lines that start with `BSHIP_ENV`. bship sets these values as environment variables and runs `dotnet test`. At the end, bship runs `scripts/stack-down.sh`.
-
-The script starts the `ui` service only when `BSHIP_GATE` is `e2e-ui` or `E2E_UI` is `1`.
+| File | Use |
+|---|---|
+| `suites.json` | The suites to run, one for each repo |
+| `run-release.sh` | The release runner |
+| `ci-env.sh` | Makes a `.env` with throwaway secrets for CI |

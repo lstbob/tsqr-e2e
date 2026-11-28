@@ -8,6 +8,8 @@ namespace TSQR.E2E.Steps;
 [Binding]
 public sealed class ApiSteps(ScenarioState state)
 {
+    private const string GatewayHealthPath = "/api/auth/health";
+
     [Given("I am signed in as the admin")]
     public async Task GivenIAmSignedInAsTheAdmin()
     {
@@ -23,6 +25,13 @@ public sealed class ApiSteps(ScenarioState state)
 
     [Given("I am not signed in")]
     public void GivenIAmNotSignedIn() => state.AccessToken = null;
+
+    [Then("the gateway health endpoint answers with status {int}")]
+    public async Task ThenTheGatewayHealthEndpointAnswersWithStatus(int status)
+    {
+        await WhenIGet(GatewayHealthPath);
+        Assert.Equal(status, Response.Status);
+    }
 
     [Given("the stack started on a new database volume")]
     public async Task GivenTheStackStartedOnANewDatabaseVolume()

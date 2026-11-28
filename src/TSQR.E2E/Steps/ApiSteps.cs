@@ -24,6 +24,24 @@ public sealed class ApiSteps(ScenarioState state)
     [Given("I am not signed in")]
     public void GivenIAmNotSignedIn() => state.AccessToken = null;
 
+    [Given("the stack started on a new database volume")]
+    public async Task GivenTheStackStartedOnANewDatabaseVolume()
+    {
+        var response = await state.Api.GetAsync("/api/auth/health");
+        Assert.True(response.Ok, $"The auth health check failed with status {response.Status}.");
+    }
+
+    [When("the admin signs in through the gateway")]
+    public Task WhenTheAdminSignsInThroughTheGateway() =>
+        Send("POST", "/api/auth/login", JsonSerializer.Serialize(new { email = E2EConfig.AdminEmail, password = E2EConfig.AdminPassword }));
+
+    [Then("the sign-in response has status {int}")]
+    public void ThenTheSignInResponseHasStatus(int status) => Assert.Equal(status, Response.Status);
+
+    [Then("the response contains an access token")]
+    public void ThenTheResponseContainsAnAccessToken() =>
+        Assert.True(TryResolve("accessToken", out _), "The response JSON has no access token.");
+
     [When("I send a GET request to {string}")]
     public Task WhenIGet(string path) => Send("GET", path, null);
 

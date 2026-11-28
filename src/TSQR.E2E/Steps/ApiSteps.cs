@@ -35,6 +35,14 @@ public sealed class ApiSteps(ScenarioState state)
     public Task WhenTheAdminSignsInThroughTheGateway() =>
         Send("POST", "/api/auth/login", JsonSerializer.Serialize(new { email = E2EConfig.AdminEmail, password = E2EConfig.AdminPassword }));
 
+    [Then("the gateway accepts the sign-in of the seeded admin user")]
+    public async Task ThenTheGatewayAcceptsTheSignInOfTheSeededAdminUser()
+    {
+        await WhenTheAdminSignsInThroughTheGateway();
+        Assert.Equal(200, Response.Status);
+        Assert.True(TryResolve("accessToken", out _), "The response JSON has no access token.");
+    }
+
     [Then("the sign-in response has status {int}")]
     public void ThenTheSignInResponseHasStatus(int status) => Assert.Equal(status, Response.Status);
 

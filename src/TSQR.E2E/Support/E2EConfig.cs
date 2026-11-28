@@ -10,6 +10,12 @@ public static class E2EConfig
 
     public static string AdminPassword => Optional("TSQR_ADMIN_PASSWORD", "ChangeMe!123");
 
+    public static string ComposeProject => Required("BSHIP_COMPOSE_PROJECT");
+
+    public static string DeployDir => Required("BSHIP_DEPLOY_DIR");
+
+    public static string DeployEnv => Required("BSHIP_DEPLOY_ENV");
+
     public static bool Headed =>
         bool.TryParse(Environment.GetEnvironmentVariable("TSQR_HEADED"), out var headed) && headed;
 

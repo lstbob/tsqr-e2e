@@ -14,4 +14,8 @@ public sealed class ScenarioState
     public JsonDocument? Json { get; set; }
 
     public string? AccessToken { get; set; }
+
+    public ScriptRun? SchemaScript { get; set; }
 }
+
+public sealed record ScriptRun(bool Succeeded, string Output);

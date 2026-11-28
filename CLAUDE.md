@@ -5,4 +5,5 @@
 - Tag each scenario with `@api` or `@ui`, and with `@REQ-n`.
 - Do not use sleeps. Use Playwright auto-wait and `Expect`.
 - Do not use a mocking library. The tests run against a real stack.
-- Use xUnit. Do not add comments that narrate a change.
+- Use xUnit. The scenarios run one after the other. Prove a concurrency rule with its own scenario.
+- Do not add comments that narrate a change.

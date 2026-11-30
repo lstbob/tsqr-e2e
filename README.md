@@ -4,7 +4,7 @@
 
 ## When it runs
 
-Run it only before a production deploy. Run it from a platform release branch `release/<YYYY.MM.MICRO>`, for example `release/2026.12.1`. The workflow `.github/workflows/release-e2e.yml` runs on each push to a `release/**` branch. You can also start it by hand with the input `release`.
+Run it only before a production deploy. Run it from a platform release branch `release/<YYYY.MM.MICRO>`, for example `release/2026.12.1`. The workflow `.github/workflows/release-e2e.yml` runs on each push to a CalVer platform release branch (`release/20YY.*`). The SemVer releases of this repo, for example `release/0.1.1`, do not start it. You can also start it by hand with the input `release`.
 
 ## CI setup
 

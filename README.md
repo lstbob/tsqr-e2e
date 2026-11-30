@@ -4,7 +4,13 @@
 
 ## When it runs
 
-Run it only before a production deploy. Run it from a platform release branch `release/<YYYY.MM.MICRO>`, for example `release/2026.12.1`. The workflow `.github/workflows/release-e2e.yml` runs on each push to a `release/**` branch. You can also start it by hand with the input `release`.
+Run it only before a production deploy. Run it from a platform release branch `release/<YYYY.MM.MICRO>`, for example `release/2026.12.1`. The workflow `.github/workflows/release-e2e.yml` runs on each push to a CalVer platform release branch (`release/20YY.*`). The SemVer releases of this repo, for example `release/0.1.1`, do not start it. You can also start it by hand with the input `release`.
+
+## CI setup
+
+- The workflow needs the secret `TSQR_REPOS_TOKEN`: a read token for the private `lstbob/tsqr-*` repos.
+- Start it by hand with an empty `release` input to test the `main` branch of every repo.
+- A deploy pipeline can call it with `workflow_call` before a production deploy.
 
 ## Where the tests live
 
@@ -21,6 +27,8 @@ Run it only before a production deploy. Run it from a platform release branch `r
 
 The script clones each repo into `work/<RELEASE>/`. It uses the branch `release/<RELEASE>` when the branch exists. Otherwise it uses `main`. It starts the stack, runs each suite in `suites.json`, and stops the stack. It prints a table with the result and the time of each suite. It exits with a non-zero code when a suite fails.
 
+The script waits 61 seconds between two suites. Autheo allows 5 logins per minute for each client IP, and every suite signs in through the same gateway. In CI, `tsqr-deploy/e2e/ci-prepare.sh` makes the `.env` with throwaway secrets. The script packs `TSQR.Common` and `TSQR.Common.WebApi` from `tsqr-common` into a local NuGet feed, as the shared CI does, so the .NET suites need no GitHub Packages token.
+
 A repo without an e2e suite is skipped with the line `SKIP <repo>: no e2e suite yet`.
 
 ## Files
@@ -29,4 +37,3 @@ A repo without an e2e suite is skipped with the line `SKIP <repo>: no e2e suite 
 |---|---|
 | `suites.json` | The suites to run, one for each repo |
 | `run-release.sh` | The release runner |
-| `ci-env.sh` | Makes a `.env` with throwaway secrets for CI |

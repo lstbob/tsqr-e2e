@@ -27,7 +27,7 @@ Run it only before a production deploy. Run it from a platform release branch `r
 
 The script clones each repo into `work/<RELEASE>/`. It uses the branch `release/<RELEASE>` when the branch exists. Otherwise it uses `main`. It starts the stack, runs each suite in `suites.json`, and stops the stack. It prints a table with the result and the time of each suite. It exits with a non-zero code when a suite fails.
 
-The script waits 61 seconds between two suites. Autheo allows 5 logins per minute for each client IP, and every suite signs in through the same gateway. In CI, `tsqr-deploy/e2e/ci-prepare.sh` makes the `.env` with throwaway secrets.
+The script waits 61 seconds between two suites. Autheo allows 5 logins per minute for each client IP, and every suite signs in through the same gateway. In CI, `tsqr-deploy/e2e/ci-prepare.sh` makes the `.env` with throwaway secrets. The script packs `TSQR.Common` and `TSQR.Common.WebApi` from `tsqr-common` into a local NuGet feed, as the shared CI does, so the .NET suites need no GitHub Packages token.
 
 A repo without an e2e suite is skipped with the line `SKIP <repo>: no e2e suite yet`.
 

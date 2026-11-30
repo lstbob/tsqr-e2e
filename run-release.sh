@@ -34,6 +34,24 @@ for repo in $REPOS; do
   echo "$repo uses $ref"
 done
 
+NUPKG="$WORK/.tsqr-nupkg"
+mkdir -p "$NUPKG"
+for project in TSQR.Common TSQR.Common.WebApi; do
+  dotnet pack "$WORK/tsqr-common/src/$project/$project.csproj" -c Release -o "$NUPKG" --nologo -v q >/dev/null \
+    || { echo "run-release: dotnet pack failed for $project" >&2; exit 1; }
+done
+export TSQR_NUGET_CONFIG="$WORK/.tsqr-nuget.config"
+cat > "$TSQR_NUGET_CONFIG" <<NUGET
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="tsqr-local" value="$NUPKG" />
+  </packageSources>
+</configuration>
+NUGET
+
 export BISHOP_RUN_DIR="$WORK"
 export BISHOP_RUN_ID="release-${RELEASE//./-}"
 export E2E_UI=1

@@ -23,8 +23,12 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: read
     env:
       TSQR_REPOS_TOKEN: ${{ secrets.TSQR_REPOS_TOKEN }}
+      GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       INPUT_RELEASE: ${{ inputs.release }}
     steps:
       - uses: actions/checkout@v4

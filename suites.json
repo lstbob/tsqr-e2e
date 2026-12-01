@@ -1,13 +1,13 @@
 {
   "suites": [
-    {"repo": "tsqr-autheo", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
-    {"repo": "tsqr-identity", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
-    {"repo": "tsqr-tool-lib", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
-    {"repo": "tsqr-support", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
-    {"repo": "tsqr-soup-kitchen", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
-    {"repo": "tsqr-communities", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
-    {"repo": "tsqr-learning", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
-    {"repo": "tsqr-gateway", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" --configfile \"$TSQR_NUGET_CONFIG\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-autheo", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-identity", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-tool-lib", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-support", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-soup-kitchen", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-communities", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-learning", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
+    {"repo": "tsqr-gateway", "kind": "dotnet", "command": "sln=$(ls *.sln *.slnx | head -1); dotnet restore \"$sln\" && dotnet test \"$sln\" --nologo --no-restore --filter Category=e2e"},
     {"repo": "tsqr-ui", "kind": "node", "command": "npm ci --no-audit --no-fund && npx playwright install chromium && npm run test:e2e", "ui": true},
     {"repo": "tsqr-support-ui", "kind": "node", "command": "npm ci --no-audit --no-fund && npx playwright install chromium && npm run test:e2e", "ui": true},
     {"repo": "tsqr-deploy", "kind": "shell", "command": "bash e2e/run-checks.sh"}
